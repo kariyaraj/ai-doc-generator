@@ -1,0 +1,60 @@
+# Ignore all .venv directories
+.venv/
+
+# Ignore all node_modules directories
+node_modules/
+# Ignore Python cache and temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore macOS system files
+.DS_Store
+
+# Ignore temporary files created by editors
+*.swp
+*~
+
+# Ignore log files
+*.log
+
+# Ignore output directories
+generated/
+generated_v2/
+
+# Ignore environment and configuration files
+.env
+*.env
+
+# Ignore compiled Python files
+*.pyo
+
+# Ignore coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# Ignore test and build directories
+build/
+dist/
+*.egg-info/
+
+# Ignore IDE specific files
+.idea/
+.vscode/
+venv/
+# Ignore S3 related files
+*.s3cfg
+
+# Ignore PDF and DOCX files generated during processing
+*.pdf
+*.docx
+
+# Ignore temporary files created by the system
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Ignore any temporary files created by the application
+tmp/
+temp/

@@ -1,0 +1,28 @@
+{
+  "client_info": {
+    "name": "[CLIENT_NAME]",
+    "address": "[CLIENT_ADDRESS]",
+    "contact_person": "[CONTACT_PERSON]",
+    "email": "[CLIENT_EMAIL]",
+    "phone": "[CLIENT_PHONE]"
+  },
+  "service_details": {
+    "description": "[SERVICE_DESCRIPTION]",
+    "scope": "[SERVICE_SCOPE]",
+    "deliverables": "[DELIVERABLES]",
+    "timeline": "[PROJECT_TIMELINE]"
+  },
+  "terms": {
+    "payment_terms": "[PAYMENT_TERMS]",
+    "total_amount": "[TOTAL_AMOUNT]",
+    "duration": "[CONTRACT_DURATION]",
+    "termination_clause": "[TERMINATION_TERMS]",
+    "governing_law": "[GOVERNING_LAW]"
+  },
+  "processing_options": {
+    "generate_pdf": true,
+    "use_enhanced_formatting": true,
+    "include_validation_report": true,
+    "output_directory": "generated_v2"
+  }
+}

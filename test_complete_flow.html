@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Enhanced Document Processor</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .result { margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Enhanced Document Processor Test</h1>
+    
+    <div id="status">
+        <h2>System Status</h2>
+        <div id="frontend-status">Frontend: <span id="frontend-result">Testing...</span></div>
+        <div id="backend-status">Backend: <span id="backend-result">Testing...</span></div>
+        <div id="enhanced-status">Enhanced API: <span id="enhanced-result">Testing...</span></div>
+    </div>
+
+    <div id="tests">
+        <h2>Test Results</h2>
+        <button onclick="testFrontend()">Test Frontend</button>
+        <button onclick="testBackend()">Test Backend Health</button>
+        <button onclick="testEnhancedAPI()">Test Enhanced API</button>
+        <button onclick="runAllTests()">Run All Tests</button>
+    </div>
+
+    <div id="results"></div>
+
+    <script>
+        async function testFrontend() {
+            try {
+                const response = await fetch('http://localhost:5174');
+                if (response.ok) {
+                    document.getElementById('frontend-result').innerHTML = '<span class="success">✅ Running</span>';
+                    addResult('✅ Frontend is accessible at http://localhost:5174', 'success');
+                } else {
+                    throw new Error('Frontend not responding');
+                }
+            } catch (error) {
+                document.getElementById('frontend-result').innerHTML = '<span class="error">❌ Error</span>';
+                addResult('❌ Frontend test failed: ' + error.message, 'error');
+            }
+        }
+
+        async function testBackend() {
+            try {
+                const response = await fetch('http://localhost:8000/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('backend-result').innerHTML = '<span class="success">✅ Running v' + data.version + '</span>';
+                    addResult('✅ Backend health check passed: ' + JSON.stringify(data), 'success');
+                    return data;
+                } else {
+                    throw new Error('Backend health check failed');
+                }
+            } catch (error) {
+                document.getElementById('backend-result').innerHTML = '<span class="error">❌ Error</span>';
+                addResult('❌ Backend test failed: ' + error.message, 'error');
+                return null;
+            }
+        }
+
+        async function testEnhancedAPI() {
+            try {
+                // Test the services agreement endpoint with demo data
+                const testData = {
+                    client_info: {
+                        name: "Test Corp",
+                        address: "123 Test St",
+                        contact_person: "John Doe",
+                        email: "john@test.com",
+                        phone: "555-0123"
+                    },
+                    service_details: {
+                        description: "Software development",
+                        scope: "Web app development",
+                        deliverables: "Working application",
+                        timeline: "3 months"
+                    },
+                    terms: {
+                        payment_terms: "Net 30",
+                        duration: "12 months",
+                        termination_clause: "30 days notice",
+                        governing_law: "California"
+                    },
+                    generate_pdf: true,
+                    use_s3_template: false
+                };
+
+                const response = await fetch('http://localhost:8000/documents/services-agreement', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    document.getElementById('enhanced-result').innerHTML = '<span class="success">✅ Working</span>';
+                    addResult('✅ Enhanced API test passed: ' + result.status, 'success');
+                    addResult('📄 Processing ID: ' + result.processing_id, 'info');
+                } else {
+                    const errorText = await response.text();
+                    addResult('⚠️ Enhanced API returned error: ' + errorText, 'error');
+                }
+            } catch (error) {
+                document.getElementById('enhanced-result').innerHTML = '<span class="error">❌ Error</span>';
+                addResult('❌ Enhanced API test failed: ' + error.message, 'error');
+            }
+        }
+
+        async function runAllTests() {
+            addResult('🚀 Running complete system test...', 'info');
+            
+            await testFrontend();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            await testBackend();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            await testEnhancedAPI();
+            
+            addResult('🎯 All tests completed!', 'info');
+        }
+
+        function addResult(message, type) {
+            const resultsDiv = document.getElementById('results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'result ' + type;
+            resultDiv.innerHTML = message;
+            resultsDiv.appendChild(resultDiv);
+        }
+
+        // Auto-run tests on page load
+        window.onload = function() {
+            setTimeout(runAllTests, 1000);
+        };
+    </script>
+</body>
+</html>

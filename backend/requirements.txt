@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-docx
+openai
+python-multipart
+docx2pdf
+pdfplumber
+pydantic
+python-dotenv
+pydantic-settings
+boto3
+botocore
+pytest
+pytest-asyncio 

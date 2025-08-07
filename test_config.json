@@ -1,0 +1,38 @@
+{
+  "client_info": {
+    "name": "Acme Corporation",
+    "address": "123 Business Street, Suite 100, Business City, ST 12345",
+    "contact_person": "John Doe",
+    "email": "john.doe@acme.com",
+    "phone": "+1 (555) 123-4567",
+    "company_type": "Corporation",
+    "state_of_incorporation": "Delaware"
+  },
+  "service_details": {
+    "description": "Custom software development and consulting services",
+    "scope": "Design, development, testing, and deployment of web applications and mobile applications",
+    "deliverables": "Completed software applications with source code, documentation, and training materials",
+    "timeline": "6 months from project initiation",
+    "milestones": "Phase 1: Requirements and Design (Month 1), Phase 2: Development (Months 2-4), Phase 3: Testing and Deployment (Months 5-6)",
+    "acceptance_criteria": "All deliverables must pass client acceptance testing and meet specified requirements"
+  },
+  "terms": {
+    "payment_terms": "Net 30 days from invoice date",
+    "total_amount": "$75,000",
+    "payment_schedule": "25% upon signing, 50% at milestone completion, 25% upon final delivery",
+    "duration": "12 months",
+    "renewal_terms": "Automatic renewal for additional 12-month periods unless terminated",
+    "termination_clause": "Either party may terminate with 30 days written notice",
+    "governing_law": "State of California",
+    "dispute_resolution": "Binding arbitration under AAA Commercial Arbitration Rules",
+    "intellectual_property": "Client owns all work product; Contractor retains rights to general methodologies",
+    "confidentiality": "Both parties agree to maintain confidentiality of proprietary information",
+    "limitation_of_liability": "Total liability limited to amount paid under this agreement"
+  },
+  "processing_options": {
+    "generate_pdf": true,
+    "use_enhanced_formatting": true,
+    "include_validation_report": true,
+    "output_directory": "generated_v2"
+  }
+}
